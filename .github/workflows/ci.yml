@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-installer-and-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run n72-install unit tests
+        run: python3 -m unittest discover -v -s installer/tests
+      - name: Verify CLI help
+        run: ./installer/n72-install --help >/dev/null
+      - name: Audit against proprietary blobs
+        run: |
+          if find . -not -path './.git/*' \( -name '*.bin' -o -name '*.seq' -o -name '*.hcd' -o -name '*.rsa' \) | grep -q .; then exit 1; fi

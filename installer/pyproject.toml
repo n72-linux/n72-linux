@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "n72-install"
+version = "0.1.0"
+description = "Firmware extractor and dual-boot installer for n72-linux (iPod touch 2G)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+n72-install = "n72_installer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
