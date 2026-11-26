@@ -7,8 +7,8 @@
 - `/private/var/linux.img` is missing or fails to mount cleanly.
 
 Rescue mode exposes:
-- USB Ethernet gadget (`usb0` at **`192.168.7.2`**) with Dropbear SSH (and telnet on debug builds)
-- `/usr/bin/n72-img` to create, inspect, or stream a fresh `linux-root-alpine*.strm.gz` into `/dev/nandlinux`
+- USB Ethernet gadget (`usb0` at **`192.168.7.2`**) with Dropbear SSH and `telnetd` (only the ext4 rootfs gates `n72-telnet` behind `n72-debug`)
+- `/usr/bin/n72-img` (`attach [-w]`, `install [-f]`, `info`) to inspect `/private/var/linux.img` or stream a fresh `linux-root-alpine*.strm.gz` into `/dev/nandlinux` (`/private/var/linux.img` is preallocated on iOS via `n72-mkimg`)
 - `/usr/sbin/n72-kexec` to kexec into a new kernel without rebooting through iOS
 
 ## 2. Skip Launcher (`noui`)
@@ -31,7 +31,7 @@ dfu-util -d 05ac:ff00 -a 0 -D build/alpine/n72-alpine.itb -R
 ```sh
 mount_hfs /dev/disk0s1 /mnt1
 mv /mnt1/sbin/n72-picker /mnt1/sbin/n72-picker.off
-mount -u /mnt1
+umount /mnt1
 reboot_bak
 ```
 

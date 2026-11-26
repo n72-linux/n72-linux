@@ -17,7 +17,7 @@ The iPod touch 2G shares one MLC raw NAND array between iOS 4.2.1 (system + user
    - Clean-room Virtual-to-Physical Strike/VFL layer handling bad blocks, block mapping, and spare-area ECC/metadata compatibility with the on-flash iOS layout.
 3. **`n72-yaftl-core.c` & `n72-yaftl-blk.c`:**
    - Clean-room YAFTL wear-leveling translation layer + block device interface exposing `/dev/nandlinux`.
-   - Controlled safely via `/sys/devices/platform/soc/38a00000.nand-controller/image`:
+   - Controlled safely via `/sys/devices/platform/soc/38a00000.flash-controller/image`:
      - `new <partition>` begins a sector-extent list for `linux.img`
      - `ext <start_sector> <sector_count>` registers file extents (whole `4 KiB` FTL pages)
      - `commit` exposes `/dev/nandlinux` read-only
@@ -25,4 +25,4 @@ The iPod touch 2G shares one MLC raw NAND array between iOS 4.2.1 (system + user
 
 ## Initramfs Attachment Flow
 
-At boot, `n72-alpine/initramfs/sbin/n72-rootimg` mounts `/dev/nanddata` read-only and calls `n72-img attach -w /mnt/data/linux.img` to parse the HFS+ extents, feed the extent map into `/sys/devices/platform/soc/38a00000.nand-controller/image`, mount `/dev/nandlinux` as `/newroot` (`ext4` `noatime,commit=15`), and hand off to OpenRC.
+At boot, `n72-alpine/initramfs/sbin/n72-rootimg` mounts `/dev/nanddata` read-only and calls `n72-img attach -w /mnt/data/linux.img` to parse the HFS+ extents, feed the extent map into `/sys/devices/platform/soc/38a00000.flash-controller/image`, mount `/dev/nandlinux` as `/newroot` (`ext4` `noatime,commit=15`), and hand off to OpenRC.

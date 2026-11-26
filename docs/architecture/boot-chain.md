@@ -12,10 +12,10 @@
    - `kern_sploit.c` validates `/kloader/u-boot.bin` and `/kloader/fitImage` and attaches `/usr/lib/hfs_mdb` to `/dev/vn0`, triggering kernel execution on `mount("hfs")`.
    - Stages `u-boot.bin` at `0x0b000000` and `fitImage` (`n72-alpine.itb`) at `0x09000000`, installs the clean-room sandbox hook (`sb_hook.S`), and disables the MMU/caches at the reboot vector.
 5. **U-Boot (`apple_n72_defconfig`):**
-   - `CONFIG_BOOTCOMMAND` runs `iminfo 0x09000000; then bootm 0x09000000; fi; dfu 0 ram 0; bootm 0x09000000`.
+   - `CONFIG_BOOTCOMMAND` runs `if iminfo 0x09000000; then bootm 0x09000000; fi; dfu 0 ram 0; bootm 0x09000000`.
    - When `fitImage` is already staged at `0x09000000`, `bootm` immediately boots `zImage` + `s5l8720-n72.dtb` + `initramfs` (`kernel` loaded at `0x08000000`).
 6. **Initramfs -> Root Filesystem (`switch_root`):**
-   - Loads `s5l8720-fmss/*.seq` and `apple/z2-n72*.bin`, attaches `/private/var/mobile/linux.img` as `/dev/nandlinux` via `n72-yaftl`, mounts ext4 read-write, and runs `switch_root /newroot /sbin/init`.
+   - Loads `s5l8720-fmss/*.seq` and `apple/z2-n72*.bin`, attaches `/private/var/linux.img` (`/mnt/data/linux.img` on `/dev/nanddata`) as `/dev/nandlinux` via `n72-yaftl`, mounts ext4 read-write, and runs `switch_root /newroot /sbin/init`.
    - Falls back to rescue SSH on `usb0` (`192.168.7.2`) if `ramroot` is passed or `linux.img` fails to mount.
 
 ## Key DRAM Addresses (`128 MiB`: `0x08000000 - 0x0fffffff`)

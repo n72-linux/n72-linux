@@ -39,7 +39,7 @@ Extracted files placed in `local/firmware/`:
 
 ### Step 2 — Prepare personalized boot images
 
-Takes the firmware-free public release artifacts (`initramfs-base.cpio.gz`, `zImage`, `s5l8720-n72.dtb`, `linux-root-alpine-base.strm.gz`), injects your extracted `local/firmware`, optional SSH public key (`--ssh-pubkey`), and optional Wi-Fi credentials (`--wifi-ssid` / `--wifi-psk`), and builds a personalized FIT image (`n72-alpine.itb`) + root overlay stream:
+Takes the firmware-free boot artifacts (`zImage`, `s5l8720-n72.dtb`, and `initramfs-base.cpio.gz`), injects your extracted `local/firmware`, optional SSH public key (`--ssh-pubkey`), and optional Wi-Fi credentials (`--wifi-ssid` / `--wifi-psk`), and builds a personalized initramfs (`initramfs-n72.cpio.gz`) and FIT image (`fitImage`):
 
 ```sh
 ./installer/n72-install prepare \
@@ -60,10 +60,10 @@ This atomically installs:
 - `/sbin/n72-picker` (interactive framebuffer OS Picker, verified `< 131072` bytes)
 - `/usr/lib/kern_sploit` (backs up original to `/usr/lib/kern_sploit.bak`)
 - `/Library/PreferenceBundles/N72Boot.bundle` & PreferenceLoader entry (**Settings -> OS Picker**)
-- `/kloader/u-boot.bin`, `/kloader/fitImage` (`n72-alpine.itb`), and `/kloader/boot.cfg`
+- `/kloader/u-boot.bin`, `/kloader/fitImage` (from prepared `fitImage` or `n72-alpine.itb`), and `/kloader/boot.cfg`
 - Preallocates `/private/var/linux.img` using `n72-mkimg` (`2048 MiB` default)
 
-Then boot via the **Rescue Initramfs** (`usb0` `192.168.7.2`) or directly stream `linux-root-alpine-base.strm.gz` into `linux.img` with `n72-img`.
+Then boot via the **Rescue Initramfs** (`usb0` `192.168.7.2`) to stream `linux-root-alpine-base.strm.gz` into `linux.img` with `n72-img install` (which writes into the active `/dev/nandlinux` image), and optionally install individual updates via `apk`.
 
 ## Uninstalling cleanly
 

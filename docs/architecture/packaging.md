@@ -10,8 +10,8 @@
 
 - **Public Build (`N72_FIRMWARE_MODE=none`, default in CI & `n72-alpine/build.sh`):**
   - Produces `initramfs-base.cpio.gz` (contains BusyBox, Dropbear binary without host keys, `kexec`, `n72-img`, init scripts — **zero** `/lib/firmware` files) and `linux-root-alpine-base.strm.gz`.
-  - `n72-base` ships `/etc/apk/keys/n72-linux.rsa.pub` and points `/etc/apk/repositories` to `https://n72-linux.github.io/packages/v3.24`.
+  - `n72-base` ships `/etc/apk/keys/n72-linux.rsa.pub`, while `n72-alpine/build.sh` (`build_root()`) writes `/etc/apk/repositories` pointing to `https://n72-linux.github.io/packages/v3.24`.
 - **On-Device Personalization (`n72-install prepare` / `install`):**
   - Extracts firmware blobs locally from the user's own iPod touch 2G into `local/firmware/`.
-  - Generates a compressed `newc` CPIO firmware overlay (`lib/firmware/...`, host SSH key, optional Wi-Fi config) and appends it as a standard multi-member gzip stream onto `initramfs-base.cpio.gz`, then packs `n72-alpine.itb` with `mkimage`.
-  - Streams `linux-root-alpine-base.strm.gz` into `linux.img` and copies `/lib/firmware/` + device credentials into the root filesystem.
+  - Generates a compressed `newc` CPIO firmware overlay (`lib/firmware/...`, host SSH key, optional Wi-Fi config) and appends it as a standard multi-member gzip stream onto `initramfs-base.cpio.gz` -> `initramfs-n72.cpio.gz`, then packs `fitImage` with `mkimage`.
+  - `n72-install install` deploys the boot chain and preallocates `/private/var/linux.img` with `n72-mkimg`; the rescue initramfs (`n72-img install`) streams `linux-root-alpine-base.strm.gz` into `linux.img`.

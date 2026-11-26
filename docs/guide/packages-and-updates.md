@@ -38,7 +38,7 @@ rc-service n72-ui restart
 | `n72-tools` | MIT / LGPL-2.1+ | `n72-img`, `n72-player`, `n72tone`, `libgstamc.so` (GStreamer AMC decoder plugin) |
 | `n72-browser` | GPL-2.0-only | Touch NetSurf browser (`netsurf-n72`) |
 | `n72-retro` | GPL-3.0+ / GPL-2.0 / CC-BY-4.0 | RetroArch + GPL cores (`fceumm`, `gambatte`, `quicknes`, `gpsp`, `pcsx_rearmed`) + flat overlays |
-| `n72-touchhle` | MIT / Upstream | Native ARMv6 `touchHLE` runtime + `n72-touchhle` launcher wrapper |
+| `n72-touchhle` | MPL-2.0 | Native ARMv6 `touchHLE` runtime + `n72-touchhle` launcher wrapper |
 | `n72-debug` | MIT / Custom | Optional bring-up tools (`n72h264`, `n72mpvd`, `n72scale`, `n72amc`, `n72-kexec`, ES1 demos) |
 
 ## Kernel & Boot Image Updates

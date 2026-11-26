@@ -10,7 +10,7 @@ Linux, U-Boot, GPU drivers, Alpine userspace, and untethered dual-boot tooling f
 |---|---|---|---|
 | CPU & Clocks | ARM1176JZF-S (`533 MHz` / low-voltage idle), `clk-s5l8720-gate`, `cpuidle-s5l8720` | Working | `apple,n72-core-voltage` scales DOWN0 to `1.05 V` when panel/USB off |
 | Power Management | Dialog D1759 PMU (`apple-n72-pmu-core`), suspend (`pm-n72.c`) | Working | `s2idle` default; `deep` (`XSOM`/`PSUS` + AES-128-UID LLB wake token) supported |
-| Display & Backlight | MIPI DSI panel (`n72-lcd`) + dual-layer CLCD (`n72-clcd`, `n72-clcd-video`) | Working | KMS with primary + hardware NV12/RGBA overlay plane |
+| Display & Backlight | MIPI DSI panel (`n72-lcd`) + 3-layer CLCD (`n72-clcd`, `n72-clcd-video`) | Working | KMS: `XRGB8888` primary, `ARGB8888` shell overlay, `NV12` video overlay |
 | GPU (3D) | PowerVR MBX Lite (`apple-mbx` DRM render node) + [`n72-gles`](https://github.com/n72-linux/n72-gles) | Working | GLES 1.1 / EGL 1.4 / GBM; requires `apple-mbx/vgp.bin` |
 | NAND Storage | S5L8720 FMSS + clean-room VSVFL/YAFTL (`n72-yaftl` -> `/dev/nandlinux`) | Working | Image-backed ext4 inside `linux.img` on iOS `/private/var` (`/dev/nanddata`) |
 | Touchscreen | Zephyr2 SPI multitouch (`zephyr2`) | Working | Requires `apple/z2-n72.bin` & `apple/z2-n72-cal.bin` |
@@ -26,8 +26,8 @@ Linux, U-Boot, GPU drivers, Alpine userspace, and untethered dual-boot tooling f
 | Repository | Role | Default Branch |
 |---|---|---|
 | [`n72-linux`](https://github.com/n72-linux/n72-linux) | Consolidated documentation, architecture notes, and `n72-install` host tool | `main` |
-| [`linux`](https://github.com/n72-linux/linux) | Linux kernel fork for `S5L8720` / `N72AP` (based on `freemyipod/linux`) | `n72` |
-| [`u-boot`](https://github.com/n72-linux/u-boot) | U-Boot bootloader for `N72AP` (`apple_n72_defconfig`: untethered + DFU fallback) | `n72` |
+| [`linux`](https://github.com/n72-linux/linux) | Linux kernel fork for `S5L8720` / `N72AP` (forked from `freemyipod/linux`) | `n72` |
+| [`u-boot`](https://github.com/n72-linux/u-boot) | U-Boot bootloader for `N72AP` (forked from `freemyipod/u-boot`; `apple_n72_defconfig`) | `n72` |
 | [`n72-uboot-loader`](https://github.com/n72-linux/n72-uboot-loader) | Untethered iOS 4.2.1 `kern_sploit` hook, framebuffer OS Picker, and Settings bundle | `main` |
 | [`n72-alpine`](https://github.com/n72-linux/n72-alpine) | Alpine `v3.24` (`armhf`, ARMv6 VFPv2) rootfs, initramfs, device tools, and APK packaging | `main` |
 | [`n72-gles`](https://github.com/n72-linux/n72-gles) | OpenGL ES 1.1 + EGL + GBM implementation for PowerVR MBX Lite | `main` |
@@ -35,7 +35,7 @@ Linux, U-Boot, GPU drivers, Alpine userspace, and untethered dual-boot tooling f
 | [`n72-browser`](https://github.com/n72-linux/n72-browser) | Touch web browser frontend over NetSurf 3.11 | `main` |
 | [`n72-retro`](https://github.com/n72-linux/n72-retro) | RetroArch + GPL-compatible libretro cores tuned for ARM1176 | `main` |
 | [`n72-string`](https://github.com/n72-linux/n72-string) | ARM1176 assembly `memset`/`memcmp` drop-in (`musl` / `n72-gles`) | `main` |
-| [`touchHLE`](https://github.com/n72-linux/touchHLE) | Native ARMv6 backend for running legacy iPhone OS apps on `N72` | `n72-native` |
+| [`touchHLE`](https://github.com/n72-linux/touchHLE) | Native ARMv6 backend for running legacy iPhone OS apps on `N72` (forked from `touchHLE/touchHLE`) | `n72-native` |
 | [`packages`](https://github.com/n72-linux/packages) | Signed public Alpine `armhf` APK package repository (`n72-linux.github.io/packages`) | `main` |
 
 ## Documentation

@@ -14,7 +14,7 @@
 
 - **Dialog D1759 (`drivers/mfd/apple-n72-pmu-core.c`)** on I2C0:
   - Supplies core (`DOWN0`), analog/touch (`LDO3` / `LDO4`), RTC, backlight LED boost, USB charger detection, and `simple-battery` OCV curve (`3.0 V - 4.2 V`)
-  - Handles headphone jack interrupt (`PMU GPIO 2`) and Mikey headset accessory interrupt (`PMU GPIO 7`)
+  - Handles headphone jack interrupt and Mikey headset accessory interrupt on `PMU GPIO 2` (`INT2` bit 6; shared with `cd3272-mikey`; `PMU GPIO 7` is not implemented in Linux)
 
 ## Sensors & Buttons
 

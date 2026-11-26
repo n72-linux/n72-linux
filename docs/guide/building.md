@@ -61,6 +61,6 @@ docker run --rm -v "$PWD":/work n72-alpine bash n72-alpine/build.sh package n72-
 bash n72-alpine/build.sh itb         # -> build/alpine/n72-alpine.itb (< 16 MiB DFU limit)
 
 docker build -t ios-armv6-tc -f n72-alpine/docker/Dockerfile.ios-armv6 n72-alpine/docker
-gmake -C n72-uboot-loader all        # -> kern_sploit.bin, picker.bin, prefs/N72Boot.bundle, mkimg/n72-mkimg
-python3 n72-uboot-loader/verify_bin.py
+gmake -C n72-uboot-loader all        # -> kern_sploit.bin, picker.bin, prefs/N72Boot.bundle, n72-mkimg (also runs verify_bin.py)
+python3 n72-uboot-loader/verify_bin.py n72-uboot-loader/kern_sploit.bin n72-uboot-loader/picker.bin
 ```
