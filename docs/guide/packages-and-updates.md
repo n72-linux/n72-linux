@@ -32,7 +32,7 @@ rc-service n72-ui restart
 
 | Package | License | Contents |
 |---|---|---|
-| `n72-base` | MIT | OpenRC boot services (`n72-usbnet`, `n72-wifi`, `n72-zram`, `n72-audio-route`), `asound.conf`, `n72-linux.rsa.pub` |
+| `n72-base` | MIT AND GPL-3.0-or-later | OpenRC boot services (`n72-usbnet` / `n72-usb` ConfigFS ECM + `umtprd` MTP, `n72-wifi`, `n72-zram`, `n72-audio-route`, `watchdog`), `umtprd.conf`, `asound.conf`, `n72-linux.rsa.pub` |
 | `n72-gles` | MIT / Apache-2.0 | `libn72gles.so.1` (symlinked as `libEGL.so.1`, `libGLESv1_CM.so.1`, `libgbm.so.1`) |
 | `n72-ui` | MIT / OFL-1.1 / Apache-2.0 | Touch launcher (`n72-ui`), OpenRC service (`supervise-daemon`), Montserrat UI fonts |
 | `n72-tools` | MIT / LGPL-2.1+ | `n72-img`, `n72-player`, `n72tone`, `libgstamc.so` (GStreamer AMC decoder plugin) |

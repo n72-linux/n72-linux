@@ -10,16 +10,16 @@ Linux, U-Boot, GPU drivers, Alpine userspace, and untethered dual-boot tooling f
 |---|---|---|---|
 | CPU & Clocks | ARM1176JZF-S (`533 MHz` / low-voltage idle), `clk-s5l8720-gate`, `cpuidle-s5l8720` | Working | `apple,n72-core-voltage` scales DOWN0 to `1.05 V` when panel/USB off |
 | Power Management | Dialog D1759 PMU (`apple-n72-pmu-core`), suspend (`pm-n72.c`) | Working | `s2idle` default; `deep` (`XSOM`/`PSUS` + AES-128-UID LLB wake token) supported |
-| Display & Backlight | MIPI DSI panel (`n72-lcd`) + 3-layer CLCD (`n72-clcd`, `n72-clcd-video`) | Working | KMS: `XRGB8888` primary, `ARGB8888` shell overlay, `NV12` video overlay |
-| GPU (3D) | PowerVR MBX Lite (`apple-mbx` DRM render node) + [`n72-gles`](https://github.com/n72-linux/n72-gles) | Working | GLES 1.1 / EGL 1.4 / GBM; requires `apple-mbx/vgp.bin` |
+| Display & Backlight | MIPI DSI panel (`n72-lcd` w/ ESD recovery) + 3-layer CLCD (`n72-clcd`, `n72-clcd-mie`, `n72-clcd-video`) | Working | KMS: `XRGB8888` primary, `ARGB8888`/`ARGB1555`/`ARGB4444` overlays, `NV12` video, `GAMMA_LUT` Night Shift, MIE |
+| GPU (3D) | PowerVR MBX Lite (`apple-mbx` DRM render node) + [`n72-gles`](https://github.com/n72-linux/n72-gles) | Working | GLES 1.1 / EGL 1.4 / GBM (VGP T&L, fog, MSAA, multitexturing, DOT3, PVRTC/paletted, MT); needs `apple-mbx/vgp.bin` |
 | NAND Storage | S5L8720 FMSS + clean-room VSVFL/YAFTL (`n72-yaftl` -> `/dev/nandlinux`) | Working | Image-backed ext4 inside `linux.img` on iOS `/private/var` (`/dev/nanddata`) |
-| Touchscreen | Zephyr2 SPI multitouch (`zephyr2`) | Working | Requires `apple/z2-n72.bin` & `apple/z2-n72-cal.bin` |
+| Touchscreen | Zephyr2 SPI multitouch (`zephyr2` over `spi-s5l8720` w/ PIO/DMA) | Working | Requires `apple/z2-n72.bin` & `apple/z2-n72-cal.bin` |
 | Wi-Fi | Broadcom BCM4325B0 SDIO (`s5l8900-sdio`, `brcmfmac`) | Working | Requires `brcm/brcmfmac4325-sdio.{bin,txt}` |
 | Bluetooth | Broadcom BCM4325 UART1 HCI (`hci_bcm`, A2DP via `bluez-alsa`) | Working | Requires `brcm/BCM.apple,n72.hcd` |
 | Audio | S5L8720 I2S0 + CS42L58 codec + LM48821 speaker amp + AMC (`s5l8720-amc`) | Working | Headphone jack detect (`cd3272-mikey`), hardware MP3/AAC/ALAC decode |
 | Video Decode / Scaler | S5L8720 H.264, MPVD (MPEG-4), V4L2 mem2mem scaler | Working | Hardware NV12 decode + overlay scanout in `n72-player` |
-| Sensors & Input | LIS331DL accelerometer (`lis3lv02d`), ISL29003 ALS, GPIO buttons | Working | Home, Power, Vol+, Vol- |
-| USB Gadget | DWC2 OTG (`s5l8720-otgphy`, CDC/RNDIS `usb0`) | Working | Rescue + runtime USB networking on `192.168.7.2` |
+| Sensors & Input | LIS331DL accelerometer (`lis3lv02d`), ISL29003 ALS (3-curve calibrated + auto-brightness), `pinctrl-s5l8720` + buttons | Working | Home, Power, Vol+, Vol-, `s5l8720_wdt` watchdog + ARM1176 PMU |
+| USB Gadget | DWC2 OTG (`s5l8720-otgphy`, ConfigFS ECM `usb0` + FunctionFS `umtprd`) | Working | Switchable `net` (`192.168.7.2`) & `mtp` modes (`n72-usb` / UI Settings > USB), rescue ECM |
 
 ## Repositories in [`github.com/n72-linux`](https://github.com/n72-linux)
 

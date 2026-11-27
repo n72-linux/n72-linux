@@ -2,7 +2,7 @@
 
 ## BCM4325 Wi-Fi & Bluetooth Combo
 
-- **Shared Power:** Controlled via `wlbt_power` (`regulator-fixed`, `3.3 V`, always-on) and Wi-Fi reset GPIO 117 (`wifi_pwrseq`, `50 ms` post-power delay)
+- **Shared Power:** Controlled via PMU GPIO 6 output (`wlbt_power`, `3.3 V`) and Wi-Fi reset GPIO 117 (`wifi_pwrseq`, `50 ms` post-power delay)
 - **Wi-Fi (`brcm,bcm4329-fmac` over `apple,s5l8900-sdio`):**
   - Requires `brcm/brcmfmac4325-sdio.bin` (`default.bin`) and `brcm/brcmfmac4325-sdio.txt` (`bcm94325sdgmdl2.txt`)
   - Managed via `n72-wifi` (`wpa_supplicant` `-D nl80211,wext` + `udhcpc`)
