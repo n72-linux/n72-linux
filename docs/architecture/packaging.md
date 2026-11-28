@@ -4,7 +4,7 @@
 
 1. **Zero Proprietary Blobs in Public Repositories or Release Artifacts:** Public GitHub releases and APK packages contain only open-source binaries, scripts, and public keys.
 2. **Independent Package Upgrades:** Updating UI (`n72-ui`), 3D drivers (`n72-gles`), browser (`n72-browser`), RetroArch (`n72-retro`), or `touchHLE` never requires regenerating or reflashing the entire `2048 MiB` `linux.img` ext4 image.
-3. **Clean License Separation in `n72-retro`:** Public `apk-gpl` / `kit-gpl` targets package only GPL/LGPL/CC-BY cores (`retroarch`, `fceumm`, `gambatte`, `quicknes`, `gpsp`, `pcsx_rearmed`). Non-commercial cores (`snes9x2002`, `snes9x2005`, `picodrive`, `mame2003_plus`) remain opt-in for local personal builds only.
+3. **Clean License Separation in `n72-retro`:** Public `apk-gpl` / `kit-gpl` targets package only GPL/LGPL/CC-BY cores (`retroarch`, `gambatte`, `quicknes`, `gpsp`, `pcsx_rearmed`). Non-commercial cores (`snes9x2002`, `snes9x2005`, `picodrive`, `mame2003_plus`) remain opt-in for local personal builds only.
 
 ## Two-Layer Boot & Root Assembly
 
