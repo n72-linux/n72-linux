@@ -14,6 +14,8 @@ https://dl-cdn.alpinelinux.org/alpine/v3.24/community
 https://n72-linux.github.io/packages/v3.24
 ```
 
+Release builds set `N72_PKG_VER=X.Y.Z` (matching the coordinated `vX.Y.Z` Git tags across `n72-linux` repositories), producing versioned `X.Y.Z-r0` APK packages.
+
 ## Updating Individual Packages
 
 ```sh

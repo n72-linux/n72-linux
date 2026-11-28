@@ -4,13 +4,13 @@ Linux, U-Boot, GPU drivers, Alpine userspace, and untethered dual-boot tooling f
 
 > **Zero Proprietary Blobs Policy:** None of the `n72-linux` repositories contain Apple firmware, microcode, private keys, or non-commercial emulator cores. The [`n72-install`](installer/README.md) tool extracts all required device firmware directly from your own jailbroken iPod touch 2G before assembling the bootable images locally.
 
-## Hardware Support Status (`linux` `6.14` branch `n72`)
+## Hardware Support Status (`linux` `7.3.6` branch `n72`)
 
 | Subsystem | Hardware / Driver | Status | Notes |
 |---|---|---|---|
 | CPU & Clocks | ARM1176JZF-S (`533 MHz` / low-voltage idle), `clk-s5l8720-gate`, `cpuidle-s5l8720` | Working | `apple,n72-core-voltage` scales DOWN0 to `1.05 V` when panel/USB off |
 | Power Management | Dialog D1759 PMU (`apple-n72-pmu-core`), suspend (`pm-n72.c`) | Working | `s2idle` default; `deep` (`XSOM`/`PSUS` + AES-128-UID LLB wake token) supported |
-| Display & Backlight | MIPI DSI panel (`n72-lcd` w/ ESD recovery) + 3-layer CLCD (`n72-clcd`, `n72-clcd-mie`, `n72-clcd-video`) | Working | KMS: `XRGB8888` primary, `ARGB8888`/`ARGB1555`/`ARGB4444` overlays, `NV12` video, `GAMMA_LUT` Night Shift, MIE |
+| Display & Backlight | MIPI DSI panel (`n72-lcd`) + 3-layer CLCD (`n72-clcd`, `n72-clcd-mie`, `n72-clcd-video`) | Working | KMS: `XRGB8888` primary, `ARGB8888`/`ARGB1555`/`ARGB4444` overlays, `NV12` video, `GAMMA_LUT` Night Shift, MIE |
 | GPU (3D) | PowerVR MBX Lite (`apple-mbx` DRM render node) + [`n72-gles`](https://github.com/n72-linux/n72-gles) | Working | GLES 1.1 / EGL 1.4 / GBM (VGP T&L, fog, MSAA, multitexturing, DOT3, PVRTC/paletted, MT); needs `apple-mbx/vgp.bin` |
 | NAND Storage | S5L8720 FMSS + clean-room VSVFL/YAFTL (`n72-yaftl` -> `/dev/nandlinux`) | Working | Image-backed ext4 inside `linux.img` on iOS `/private/var` (`/dev/nanddata`) |
 | Touchscreen | Zephyr2 SPI multitouch (`zephyr2` over `spi-s5l8720` w/ PIO/DMA) | Working | Requires `apple/z2-n72.bin` & `apple/z2-n72-cal.bin` |
@@ -58,3 +58,10 @@ Linux, U-Boot, GPU drivers, Alpine userspace, and untethered dual-boot tooling f
   - [Wireless (`BCM4325`) & Power (`D1759` PMU)](docs/hardware/wireless-and-pmu.md)
 - **History**
   - [Bring-up Roadmap & Milestones](docs/history/roadmap-and-milestones.md)
+
+## Releases (`vX.Y.Z`)
+
+`n72-linux` uses coordinated semantic version tags (`v1.0.0`, etc.) across all organization repositories:
+
+- **Boot & Rootfs Artifacts:** Published as firmware-free release assets on [`n72-linux/n72-linux` Releases](https://github.com/n72-linux/n72-linux/releases) (`zImage`, `s5l8720-n72.dtb`, `u-boot.bin`, `initramfs-base.cpio.gz`, `linux-root-alpine-base.strm.gz`, loader binaries, and `SHA256SUMS.txt`).
+- **Modular Userland APKs:** Published to the signed Alpine repository at `https://n72-linux.github.io/packages/v3.24` ([`n72-linux/packages`](https://github.com/n72-linux/packages)).

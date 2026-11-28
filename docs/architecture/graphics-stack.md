@@ -4,7 +4,7 @@
 
 - Inherits the `320x480` `XRGB8888` scanout framebuffer at `0x0fc00000` configured by U-Boot (`simple-framebuffer`).
 - Provides a Linux DRM/KMS mode-setting device (`apple,n72-display`) with primary `XRGB8888` layer, shell overlay layer (`ARGB8888`, `ARGB1555`, `ARGB4444` in `n72-clcd.c`), and a dedicated hardware video `NV12`/16-bit RGB overlay plane (`n72-clcd-video.c`) with BT.709/full-range CSC, configurable `bg_color`, 256-entry `GAMMA_LUT` (Night Shift), and opt-in MIE content-adaptive backlight (`n72-clcd-mie.c`).
-- Panel power sequencing and Pinot ESD IRQ recovery/register save-restore live in `n72-lcd.c` (`apple,n72-lcd`).
+- Panel power sequencing and register save/restore live in `n72-lcd.c` (`apple,n72-lcd`).
 
 ## 2. PowerVR MBX Lite Kernel Driver (`drivers/gpu/drm/mbx/`)
 
