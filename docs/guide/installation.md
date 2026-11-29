@@ -12,6 +12,14 @@
 
 ## Quick Start
 
+### Step 0 — Download a verified release
+
+To install from published `n72-linux` GitHub Releases without compiling from source, download and verify `SHA256SUMS.txt` + all firmware-free assets:
+
+```sh
+./installer/n72-install download --release v1.0.0 --out local/release
+```
+
 ### Step 1 — Extract firmware from your iPod
 
 Over USB (`iproxy 2222 22` running in another terminal, or pass `--usb`):
@@ -44,15 +52,19 @@ Takes the firmware-free boot artifacts (`zImage`, `s5l8720-n72.dtb`, and `initra
 ```sh
 ./installer/n72-install prepare \
     --firmware local/firmware \
+    --release-dir local/release \
     --ssh-pubkey ~/.ssh/id_ed25519.pub \
     --out local/prepared
 ```
+
+*(Omit `--release-dir` if you built `zImage`, `s5l8720-n72.dtb`, and `initramfs-base.cpio.gz` locally in `build/`.)*
 
 ### Step 3 — Install dual-boot stack to the iPod
 
 ```sh
 ./installer/n72-install install \
     --host 127.0.0.1 --port 2222 \
+    --release-dir local/release \
     --prepared local/prepared
 ```
 

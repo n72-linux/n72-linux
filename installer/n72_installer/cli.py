@@ -9,6 +9,14 @@ from .cpio import CpioEntry, append_overlay_to_initramfs, entries_from_directory
 from .device import IosDevice, install_boot_stack, maybe_iproxy, uninstall_boot_stack, update_boot_images
 from .extract import extract_from_live_device, extract_from_offline_dump
 from .fit import build_fit_image
+from .release import DEFAULT_REPO, download_release
+
+
+def cmd_download(args: argparse.Namespace) -> int:
+    out = Path(args.out)
+    checksums = download_release(args.release, out, repo=args.repo, base_url=args.base_url)
+    print(f"Downloaded and verified {len(checksums)} release assets ({args.release}) into {out}")
+    return 0
 
 
 def cmd_extract(args: argparse.Namespace) -> int:
@@ -36,10 +44,11 @@ def cmd_prepare(args: argparse.Namespace) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     ws = Path(args.workspace).resolve() if args.workspace else Path(__file__).resolve().parents[3]
+    rdir = Path(args.release_dir).resolve() if args.release_dir else None
 
-    zimage = Path(args.zimage) if args.zimage else ws / "build" / "linux" / "arch" / "arm" / "boot" / "zImage"
-    dtb = Path(args.dtb) if args.dtb else ws / "build" / "linux" / "arch" / "arm" / "boot" / "dts" / "samsung" / "s5l8720-n72.dtb"
-    base_initramfs = Path(args.initramfs) if args.initramfs else ws / "build" / "alpine" / "initramfs-base.cpio.gz"
+    zimage = Path(args.zimage) if args.zimage else (rdir / "zImage" if rdir else ws / "build" / "linux" / "arch" / "arm" / "boot" / "zImage")
+    dtb = Path(args.dtb) if args.dtb else (rdir / "s5l8720-n72.dtb" if rdir else ws / "build" / "linux" / "arch" / "arm" / "boot" / "dts" / "samsung" / "s5l8720-n72.dtb")
+    base_initramfs = Path(args.initramfs) if args.initramfs else (rdir / "initramfs-base.cpio.gz" if rdir else ws / "build" / "alpine" / "initramfs-base.cpio.gz")
 
     entries = entries_from_directory(fw_dir, "lib/firmware")
     if args.ssh_pubkey:
@@ -66,11 +75,12 @@ def cmd_prepare(args: argparse.Namespace) -> int:
 def cmd_install(args: argparse.Namespace) -> int:
     ws = Path(args.workspace).resolve() if args.workspace else Path(__file__).resolve().parents[3]
     ldr = ws / "n72-uboot-loader"
-    picker = Path(args.picker) if args.picker else ldr / "picker" / "picker.bin"
-    kern_sploit = Path(args.kern_sploit) if args.kern_sploit else ldr / "kern_sploit" / "kern_sploit.bin"
-    uboot = Path(args.uboot) if args.uboot else ws / "build" / "u-boot" / "u-boot.bin"
-    prefs = Path(args.prefs) if args.prefs else ldr / "prefs" / "N72Boot.bundle"
-    mkimg = Path(args.mkimg) if args.mkimg else ldr / "mkimg" / "n72-mkimg"
+    rdir = Path(args.release_dir).resolve() if args.release_dir else None
+    picker = Path(args.picker) if args.picker else (rdir / "picker.bin" if rdir else ldr / "picker" / "picker.bin")
+    kern_sploit = Path(args.kern_sploit) if args.kern_sploit else (rdir / "kern_sploit.bin" if rdir else ldr / "kern_sploit" / "kern_sploit.bin")
+    uboot = Path(args.uboot) if args.uboot else (rdir / "u-boot.bin" if rdir else ws / "build" / "u-boot" / "u-boot.bin")
+    prefs = Path(args.prefs) if args.prefs else (rdir / "N72Boot.bundle" if rdir else ldr / "prefs" / "N72Boot.bundle")
+    mkimg = Path(args.mkimg) if args.mkimg else (rdir / "n72-mkimg" if rdir else ldr / "mkimg" / "n72-mkimg")
 
     with maybe_iproxy(args.usb and not args.dry_run, args.port):
         dev = IosDevice(host=args.host, port=args.port, dry_run=args.dry_run)
@@ -112,6 +122,13 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="n72-install", description="n72-linux firmware extractor & installer")
     sub = p.add_subparsers(dest="cmd", required=True)
 
+    pd = sub.add_parser("download", help="Download and verify published release assets")
+    pd.add_argument("--release", default="latest", help="Release tag (default: latest)")
+    pd.add_argument("--repo", default=DEFAULT_REPO, help="GitHub owner/repo (default: n72-linux/n72-linux)")
+    pd.add_argument("--base-url", help="Override release download base URL (for offline mirrors/tests)")
+    pd.add_argument("--out", required=True, help="Output directory (e.g. local/release)")
+    pd.set_defaults(func=cmd_download)
+
     pe = sub.add_parser("extract", help="Extract & verify N72 firmware blobs from iOS 4.2.1")
     pe.add_argument("--offline-dump", help="Extract from pre-pulled ios-dump directory")
     pe.add_argument("--kernelcache", help="Path to kernelcache.dec (or encrypted .img3 with --kc-iv/--kc-key)")
@@ -126,6 +143,7 @@ def build_parser() -> argparse.ArgumentParser:
     pp = sub.add_parser("prepare", help="Combine initramfs-base + local firmware into fitImage")
     pp.add_argument("--firmware", required=True)
     pp.add_argument("--workspace")
+    pp.add_argument("--release-dir", help="Directory created by `n72-install download`")
     pp.add_argument("--zimage")
     pp.add_argument("--dtb")
     pp.add_argument("--initramfs")
@@ -140,6 +158,7 @@ def build_parser() -> argparse.ArgumentParser:
     pi = sub.add_parser("install", help="Install OS picker, kern_sploit, U-Boot, and fitImage over SSH")
     pi.add_argument("--prepared", required=True)
     pi.add_argument("--workspace")
+    pi.add_argument("--release-dir", help="Directory created by `n72-install download`")
     pi.add_argument("--picker")
     pi.add_argument("--kern-sploit")
     pi.add_argument("--uboot")

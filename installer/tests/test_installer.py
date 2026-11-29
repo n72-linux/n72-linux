@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from n72_installer import cli, cpio, extract  # noqa: E402
+from n72_installer import cli, cpio, extract, release  # noqa: E402
 
 WORKSPACE = Path(__file__).resolve().parents[3]
 OFFLINE_DUMP = WORKSPACE / "local" / "ios-dump"
@@ -119,6 +119,95 @@ class InstallerTests(unittest.TestCase):
                 ])
                 self.assertEqual(rc, 0)
                 self.assertLess((prep_out / "fitImage").stat().st_size, 16 * 1024 * 1024)
+
+    def test_download_release_verifies_checksums_and_unpacks(self) -> None:
+        import io
+        import tarfile
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp_path = Path(td)
+            srv = tmp_path / "srv"
+            srv.mkdir()
+
+            bundle_tgz = srv / "N72Boot.bundle.tar.gz"
+            with tarfile.open(bundle_tgz, "w:gz") as tf:
+                for rel, payload in (
+                    ("N72Boot.bundle/Info.plist", b"plist"),
+                    ("entry.plist", b"entry"),
+                    ("N72Boot.png", b"png"),
+                ):
+                    ti = tarfile.TarInfo(rel)
+                    ti.size = len(payload)
+                    tf.addfile(ti, io.BytesIO(payload))
+
+            picker_bytes = b"picker-payload"
+            (srv / "picker.bin").write_bytes(picker_bytes)
+
+            sums = (
+                f"{hashlib.sha256(picker_bytes).hexdigest()}  picker.bin\n"
+                f"{hashlib.sha256(bundle_tgz.read_bytes()).hexdigest()}  N72Boot.bundle.tar.gz\n"
+            )
+            (srv / "SHA256SUMS.txt").write_text(sums, encoding="utf-8")
+
+            out = tmp_path / "dl"
+            rc = cli.main([
+                "download",
+                "--release", "v1.0.0",
+                "--base-url", srv.as_uri(),
+                "--out", str(out),
+            ])
+            self.assertEqual(rc, 0)
+            self.assertEqual((out / "picker.bin").read_bytes(), picker_bytes)
+            self.assertEqual((out / "N72Boot.bundle" / "Info.plist").read_bytes(), b"plist")
+            self.assertTrue((out / "entry.plist").is_file())
+            self.assertTrue((out / "N72Boot.png").is_file())
+
+            # Corrupt server asset must fail checksum verification and clean up .part
+            (srv / "picker.bin").write_bytes(b"corrupted")
+            out2 = tmp_path / "dl2"
+            with self.assertRaises(ValueError):
+                release.download_release("v1.0.0", out2, base_url=srv.as_uri())
+            self.assertFalse((out2 / "picker.bin").exists())
+            self.assertFalse((out2 / "picker.bin.part").exists())
+
+            # Path traversal in SHA256SUMS must be rejected
+            with self.assertRaises(ValueError):
+                release.parse_sha256sums(f"{'0' * 64}  ../evil.bin\n")
+
+    def test_cli_prepare_and_install_with_release_dir_dry_run(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp_path = Path(td)
+            fw = tmp_path / "fw"
+            fw.mkdir()
+            (fw / "test.bin").write_bytes(b"fw")
+
+            rdir = tmp_path / "rel"
+            rdir.mkdir()
+            (rdir / "zImage").write_bytes(b"zimg")
+            (rdir / "s5l8720-n72.dtb").write_bytes(b"dtb")
+            (rdir / "initramfs-base.cpio.gz").write_bytes(
+                gzip.compress(cpio.build_newc_cpio([cpio.CpioEntry.file("init", b"#!/bin/sh\n", 0o755)]), mtime=0)
+            )
+            (rdir / "picker.bin").write_bytes(b"\x00" * 1024)
+            (rdir / "kern_sploit.bin").write_bytes(b"\x00" * 1024)
+            (rdir / "u-boot.bin").write_bytes(b"\x00" * 1024)
+            (rdir / "N72Boot.bundle").mkdir()
+
+            prep = tmp_path / "prep"
+            self.assertEqual(cli.main([
+                "prepare",
+                "--firmware", str(fw),
+                "--release-dir", str(rdir),
+                "--out", str(prep),
+                "--dry-run",
+            ]), 0)
+            (prep / "fitImage").write_bytes(b"fit")
+            self.assertEqual(cli.main([
+                "install",
+                "--prepared", str(prep),
+                "--release-dir", str(rdir),
+                "--dry-run",
+            ]), 0)
 
 
 if __name__ == "__main__":

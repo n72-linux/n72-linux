@@ -119,6 +119,8 @@ def install_boot_stack(
             dev.upload_atomic(parent / "entry.plist", "/Library/PreferenceLoader/Preferences/N72Boot.plist", "0644")
         if (parent / "N72Boot.png").is_file():
             dev.upload_atomic(parent / "N72Boot.png", "/Library/PreferenceLoader/Preferences/N72Boot.png", "0644")
+        elif (prefs_bundle / "N72Boot.png").is_file():
+            dev.upload_atomic(prefs_bundle / "N72Boot.png", "/Library/PreferenceLoader/Preferences/N72Boot.png", "0644")
 
     if mkimg_bin and mkimg_bin.is_file():
         dev.upload_atomic(mkimg_bin, "/tmp/n72-mkimg", "0755")
