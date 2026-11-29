@@ -4,6 +4,8 @@ Linux, U-Boot, GPU drivers, Alpine userspace, and untethered dual-boot tooling f
 
 > **Zero Proprietary Blobs Policy:** None of the `n72-linux` repositories contain Apple firmware, microcode, private keys, or non-commercial emulator cores. The [`n72-install`](installer/README.md) tool extracts all required device firmware directly from your own jailbroken iPod touch 2G before assembling the bootable images locally.
 
+**Want to install it?** Follow the step-by-step **[Installation Guide](docs/guide/installation.md)** using the [`v1.0.0` release assets](https://github.com/n72-linux/n72-linux/releases/tag/v1.0.0), then check the **[First-Boot & Usage Guide](docs/guide/getting-started.md)**.
+
 ## Hardware Support Status (`linux` `7.3.6` branch `n72`)
 
 | Subsystem | Hardware / Driver | Status | Notes |
@@ -42,6 +44,7 @@ Linux, U-Boot, GPU drivers, Alpine userspace, and untethered dual-boot tooling f
 
 - **User Guides**
   - [Installation Guide (`n72-install`)](docs/guide/installation.md)
+  - [First-Boot & Usage Guide](docs/guide/getting-started.md)
   - [Untethered OS Picker](docs/guide/os-picker.md)
   - [Packages & Individual Updates (`apk`)](docs/guide/packages-and-updates.md)
   - [Building Everything from Source](docs/guide/building.md)
