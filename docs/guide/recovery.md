@@ -25,7 +25,7 @@ dfu-util -d 05ac:ff00 -a 0 -D build/alpine/n72-alpine.itb -R
 
 ## 4. Stock iOS Fallback & Hard Recovery
 
-- Holding **`Vol -`** at cold boot tells `n72-picker` to hand execution back to `/sbin/punchd.real`, booting iOS 4.2.1 cleanly.
+- Holding **`Vol -`** at cold boot tells `n72-picker` to hand execution back to `/sbin/punchd`, booting iOS 4.2.1 cleanly.
 - If iOS will not boot due to a broken `/kloader` or `/sbin/n72-picker`, enter Apple DFU (`Power + Home` 10 s, release `Power`, hold `Home`) and boot an SSH ramdisk (e.g. Legacy iOS Kit `restore.sh --sshrd`):
 
 ```sh

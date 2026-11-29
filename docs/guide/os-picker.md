@@ -10,7 +10,7 @@ BootROM -> LLB -> iBoot (iOS 4.2.1 untether) -> PID 1 /usr/lib/kern_sploit
                                             /                      \
                             choice = Linux /                        \ choice = iOS (or Vol-)
                                           v                          v
-                       kloader(u-boot.bin + fitImage)      execve("/sbin/punchd.real")
+                       kloader(u-boot.bin + fitImage)      execve("/sbin/punchd")
 ```
 
 ## Controls at Boot
@@ -34,5 +34,5 @@ timeout=5       # 0..30 seconds (0 disables auto-boot timeout)
 
 ## Safety Guarantees
 
-- `kern_sploit` enforces clean fail-safe fallback to `/sbin/punchd.real` (stock iOS) if `/sbin/n72-picker` is missing, or if `u-boot.bin` / `fitImage` fail sanity checks (valid ARM branch header, absence of DFU-only `bootcmd=dfu`, presence of untethered `bootm 0x09000000`).
+- `kern_sploit` enforces clean fail-safe fallback to `/sbin/punchd` (stock iOS) if `/sbin/n72-picker` is missing, or if `u-boot.bin` / `fitImage` fail sanity checks (valid ARM branch header, absence of DFU-only `bootcmd=dfu`, presence of untethered `bootm 0x09000000`).
 - DRAM does not retain contents across DFU reset.

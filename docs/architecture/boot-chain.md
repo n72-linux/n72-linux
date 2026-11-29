@@ -3,7 +3,7 @@
 ## Cold-Boot Execution Flow
 
 1. **BootROM -> LLB -> iBoot (`iOS 4.2.1` untether):** Starts the XNU kernel and invokes PID 1 (`/sbin/launchd`).
-2. **`/sbin/launchd` (jailbreak shim) -> `/usr/lib/kern_sploit`:** Runs before real iOS daemons start. If `/sbin/punchd.real` is needed for stock iOS, `kern_sploit` launches it via `execve`.
+2. **`/sbin/launchd` (jailbreak shim) -> `/usr/lib/kern_sploit`:** Runs before real iOS daemons start. If `/sbin/punchd` is needed for stock iOS, `kern_sploit` launches it via `execve`.
 3. **Interactive OS Picker (`/sbin/n72-picker`):**
    - Renders the dual-OS selection menu on the CLCD framebuffer (`< 128 KiB` binary).
    - Reads `/kloader/boot.cfg` (`default=ios|linux`, `timeout=0..30`).
